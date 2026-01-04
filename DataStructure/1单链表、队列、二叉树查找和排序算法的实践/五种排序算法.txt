@@ -1,0 +1,198 @@
+#include<iostream>
+using namespace std;
+//简单插入排序
+void Insert(int a[]) {
+	for (int i = 1;a[i] != 0;i++) {
+		int j, x = a[i];
+		for (j = i;j > 0 && a[j - 1] > x;j--) {
+			a[j] = a[j - 1];
+		}
+		a[j] = x;
+	}
+	cout << "插入排序后数据为：";
+	for (int i = 0;a[i] != 0;i++) {
+		cout << a[i] << " ";
+	}
+	cout << endl;
+}
+//冒泡排序
+void FrothOver(int a[],int num) {
+	int t,i;
+	for (i = 0;i < num - 1;i++) {
+		for (int j = 0;j < num - i - 1;j++) {
+			if (a[j] > a[j + 1]) {
+				t = a[j + 1];
+				a[j + 1] = a[j];
+				a[j] = t;
+			}
+		}
+	}
+	cout << "冒泡排序后数据为：";
+	for (int i = 0;a[i] != 0;i++) {
+		cout << a[i] << " ";
+	}
+	cout << endl;
+}
+//快速排序
+void QuickSort(int a[], int low, int high) {
+	int i = low;
+	int j = high;
+	if (i >= j) {
+		return;
+	}
+	int temp = a[low];
+	while (i != j) {
+		while (a[j] >= temp && i < j) {
+			j--;
+		}
+		while (a[i]<=temp&&i<j)
+		{
+			i++;
+		}
+		if (i < j) {
+			swap(a[i], a[j]);
+		}
+	}
+	swap(a[low], a[i]);
+	QuickSort(a, low, i - 1);
+	QuickSort(a, i + 1, high);
+}
+//归并排序
+int a[10] = { 0 };
+int b[10];
+int num = 0;
+void merge(int low, int mid, int high)
+{
+	int i = low, j = mid + 1, k = low;
+	while (i <= mid && j <= high)
+	{
+		if (a[i] < a[j])
+			b[k++] = a[i++];
+		else
+			b[k++] = a[j++];
+	}
+	while (i <= mid)
+		b[k++] = a[i++];
+	while (j <= high)
+		b[k++] = a[j++];
+	for (int i = low;i <= high;i++)
+		a[i] = b[i];
+}
+void mergesort(int x, int y)
+{
+	if (x >= y) return;
+	int mid = (x + y) / 2;
+	mergesort(x, mid);
+	mergesort(mid + 1, y);
+	merge(x, mid, y);
+}
+
+//堆排序
+void Swap(int array[], int x, int y) {
+	int key = array[x];
+	array[x] = array[y];
+	array[y] = key;
+}
+void Down(int array[], int i, int n) { 
+	int parent = i;                    
+	int child = 2 * i + 1;            
+	while (child < n) {
+		if (child + 1 < n && array[child] < array[child + 1]) { 
+			child++;
+		}
+		if (array[parent] < array[child]) { 
+			Swap(array, parent, child);    
+			parent = child;                
+		}
+		child = child * 2 + 1; 
+	}
+}
+void BuildHeap(int array[], int size) {
+	for (int i = size / 2 - 1; i >= 0; i--) { 
+		Down(array, i, size);                
+	}
+}
+void display(int array[], int size) {
+	for (int i = 0; i<size; i++) {
+		if (array[i] != 0) {
+			cout << array[i] << " ";
+		}
+	}
+	cout << endl;
+}
+void HeapSort(int array[], int size) {
+	BuildHeap(array, size); // 初始化堆
+	for (int i = size - 1; i > 0; i--) {
+		Swap(array, 0, i); // 交换顶点和第 i 个数据( 只有array[0]改变，其它都符合大顶堆的定义，所以可从上往下重新建立)
+		Down(array, 0, i); // 重新建立大顶堆
+	}
+	cout << "堆排序后的数据：";
+	display(array, size);
+}
+
+int main() {
+	cout << "请输入数据(回车输入下一个数据)：";
+	int x;
+	//int a[10]={0};
+	int i = 0;
+	//int num = 0;
+	int t;
+	do {
+		cin >> x;
+		if (x != 0) {
+			cout << "请继续输入数据(输入0结束)：";
+			a[i] = x;
+			i++;
+			num++;
+		}
+	} while (x != 0);
+	
+	cout << "输入的数据为：";
+	for (i = 0;a[i] != 0;i++) {
+		cout << a[i]<<" ";
+	}
+	cout << endl;
+	cout << endl;
+
+	cout << "1.简单插入排序" << endl;
+	cout << "2.冒泡排序" << endl;
+	cout << "3.快速排序" << endl;
+	cout << "4.归并排序" << endl;
+	cout << "5.堆排序" << endl;
+	cout << "请输入想要使用的排序方式：";
+	int choice;
+	cin >> choice;
+	switch (choice)
+	{
+	case 1:
+		//简单插入排序
+		Insert(a);
+		break;
+	case 2:
+		//冒泡排序
+		FrothOver(a,num);
+		break;
+	case 3:
+		//快速排序
+		QuickSort(a, 0, num - 1);
+		cout << "快速排序后数据为：";
+		for (int i = 0;a[i] != 0;i++) {
+			cout << a[i] << " ";
+		}
+		cout << endl;break;
+	case 4:
+		//归并排序
+		mergesort(0, num - 1);
+		cout << "归并排序后数据为：";
+		for (int i = 0;a[i] != 0;i++) {
+			cout << a[i] << " ";
+		}
+		cout << endl;break;
+	case 5:
+		//堆排序
+		int size = sizeof(a) / sizeof(int);
+		HeapSort(a, size);
+		break;
+	}
+	return 0;
+}

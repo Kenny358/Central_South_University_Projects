@@ -1,0 +1,312 @@
+			body{
+				background: rgba(0, 0, 175, 1);
+			}
+			
+/*----------顶部导航栏-----------------------------------------------------------------------------*/
+			.top-nav {
+			  background: linear-gradient(to right, rgba(0, 0, 175, 1), rgba(0, 0, 176, 1), rgba(0, 0, 175, 1));
+			  display: flex;
+			  justify-content: space-between;
+			  background-color: #fff;
+			  padding: 10px;
+			  height: 10px;
+			}
+			
+			
+			.top-nav-right,
+			.top-nav-left {
+			  display: flex;
+			}
+			
+			.top-nav-right a {
+			  margin-left: 20px;
+			  font-weight: 900;
+			  font-size: 12px;
+			  color: whitesmoke;
+			  text-decoration: none;
+			}
+			
+			.top-nav-left a {
+			  margin-right: 20px;
+			  font-weight: 900;
+			  font-size: 12px;
+			  color: whitesmoke;
+			  text-decoration: none;
+			}
+			
+			.sub-page {
+			  border:soild 5px orange;
+			  border-radius: 4px;
+			  color: black;
+			  display: none;
+			  position: absolute;
+			  width: 200px;
+			  background-color: #fff;
+			  border: 1px solid #ccc;
+			  box-shadow: 1px 1px 5px #888;
+			  padding: 10px;
+			  animation: showSubmenu 0.3s ease forwards;
+			  z-index: 9999;
+			}
+			@keyframes showSubmenu {
+			  from {
+			    opacity: 0;
+			    transform: translateY(-100%);
+			  }
+			  to {
+			    opacity: 1;
+			    transform: translateY(0);
+			  }
+			}
+			
+			.nav-link:hover .sub-page {
+			  display: block;
+			}
+/*------------------------------------------------------------------------------------------------*/
+/*------------大导航栏-----------------------------------------------------------------------------*/
+			.header {
+			  padding-top: 0%;
+			  margin-top: 0%;
+			  
+			  position: relative;
+			  z-index: 2;
+			  background: linear-gradient(to right, rgba(0, 0, 175, 1), rgba(0, 0, 176, 0.5), rgba(0, 0, 175, 1));
+			  
+			  height: 50px;
+			  position: sticky;
+			  
+			  padding: .5em;
+			  top: 0;
+			}
+			
+			.header ul {
+			  margin: auto;
+			  padding:18px;
+			  list-style: none;
+				display: flex;
+				justify-content: space-between;
+			}
+			
+			.header a {
+			  font-weight: 900;
+			  color: #fff;
+			  text-decoration: none;
+			  padding: .5em 1em;
+			}
+			
+
+			.header img{
+				margin-top: -11px;
+				width: 250px;
+				position: absolute;
+				top: -31%; /* 控制图标图片显示在导航栏外面的位置 */
+			    left: 40%;
+				z-index: 999;
+			    transition: 0.3s; /* 将图标图片放置到上方 */
+			}
+/*------------------------------------------------------------------------------------------------*/
+/*----------轮播图---------------------------------------------------------------------------------*/
+			/* 设置图片轮播容器样式 */
+			.slideshow {
+			  position: relative;
+			  width: 100%;
+			  height: 470px;
+			  overflow: hidden;
+			}
+					
+			/* 设置图片样式 */
+			.slideshow img {
+			  display: none;
+			  width: 100%;
+			  height: 100%;
+			  object-fit: cover;
+			}
+			
+			/* 隐藏所有的幻灯片 */
+			.banner-image {
+			  display: none;
+			}
+			
+			/* 控制小圆点的外观 */
+			.dot-container {
+			  text-align: center;
+			  margin-top: 20px;
+			}
+			.dot {
+			  border:solid 2px whitesmoke;
+			  margin-top: 0%;
+			  padding: 0%;
+			  background-color: aliceblue;
+			  display: inline-block;
+			  width: 14px;
+			  height: 14px;
+			  margin: 0 10px;
+			  background-color: #FFF;
+			  border-radius: 50%;
+			  cursor: pointer;
+			}
+			/* 当小圆点变为当前图片对应的点时，背景色变为黑色 */
+			.active-dot {
+			  background-color: #000;
+			}
+/*------------------------------------------------------------------------------------------------*/			
+/*-----------子界面---------------------------------------------------------------------------------*/			
+			.navbar {
+			}
+		
+			.submenu {
+			  height: 150px;
+			  padding: 5px;
+			  border: solid 2px orange;
+			  display: none;
+			  position: absolute;
+			  top: 80%;
+			  left: 0;
+			  width: 60%;
+			  background-color: #fff;
+			  overflow: hidden;
+			  animation: showSubmenu 0.3s ease forwards;
+			}
+			
+			@keyframes showSubmenu {
+			  from {
+			    opacity: 0;
+			    transform: translateY(-100%);
+			  }
+			  to {
+			    opacity: 1;
+			    transform: translateY(0);
+			  }
+			}
+
+/*------------------------------------------------------------------------------------------------*/
+/*-----------侧边导航栏界面------------------------------------------------------------------------*/			
+			.sidebar {
+				position: fixed;
+				right: -85px;
+				top: 20%;
+			}
+			
+			.sidebar ul {
+				display: flex;
+				margin: 3px;
+				padding: 3px;
+				list-style-type: none;
+				margin: 0;
+			}
+			
+			.sidebar li {
+				padding: 8px;
+				transition: transform 0.3s;
+			}
+			
+			.sidebar li:hover {
+				transform: translateX(-75px); /* 向右移动的距离 */
+			}
+			
+			.sidebar a{
+				border: solid 1px white;
+				margin: 3px;
+				padding: 8px;
+				margin: 0%;
+				background-color: rgba(0, 0, 186, 0.5);
+				text-decoration: none;
+				color: #000;
+				transition: all 0.5s ease;
+			}
+			
+			.sidebar a:hover{
+				background-color: rgba(255, 137, 0, 0.5);
+				cursor: pointer;
+			}
+
+
+/*------------------------------------------------------------------------------------------------*/
+/*----------主体内容-------------------------------------------------------------------------------*/
+
+			main img{
+				transition: transform 0.5s ease-in-out;
+			}
+			main img:hover{
+				transform: scale(1.1); /* 当鼠标悬停在图像上时，将其放大 1.5 倍 */
+			}
+			/*标题*/
+			.logo {
+			  font-size: 200%;
+			  padding: 50px 20px;
+			  margin: 0 auto;
+			  max-width: 980px;
+			}
+			
+			/*主体左侧内容设置为flex*/
+			.grid {
+			  margin: 0 auto;
+			  padding: 0 20px;
+			  max-width: 100%;
+			  display: flex;
+			  background-color: aliceblue;
+			  border-radius: 20px;
+			}
+			
+			/*<article> 与 <aside> 元素应该为双列布局*/
+			/*它们的列尺寸是弹性的，以便在浏览器窗口收缩得更小的时候能够变窄*/
+			/*利用设置页面宽度百分比实现窗口缩小时宽度变窄*/
+			article{
+				float: left;
+				width: 74.3%;
+			}
+			aside{
+				float: left;
+				width: 25.7%;
+			}
+
+			.photos {
+			  list-style: none;
+			  margin: 0;
+			  padding: 0;
+			}
+			
+			/*照片应显示为两列网格，图像之间有 1 像素的间隙*/
+			.photos img{
+				  padding: 0%;
+				  margin: 1px;
+				  height: 120px;
+			}
+			
+			/*左侧图像设置大小*/
+			.feature {
+			    width: 300px;
+			}
+
+			#footer {
+				border-radius: 10px;
+			    background-color:black;
+			    color:white;
+			    clear:both;
+			    text-align:center;
+			    padding:5px;	 	 
+			}
+/*----------返回主页按钮------------------------------------------------------------------------------*/
+			#backToTopBtn {
+			  position: fixed;
+			  bottom: 20px;
+			  right: 50px;
+			  opacity: 0.5;
+			  background-color: #000;
+			  color: #fff;
+			  border: none;
+			  padding: 10px;
+			  font-size: 20px;
+			  cursor: pointer;
+			}
+			
+			#backToTopBtn:hover {
+			  opacity: 1;
+			}
+/*--------------------------------------------------------------------------------------------------*/
+/*----------页面下滑，导航栏内图片缩小------------------------------------------------------------------------------*/
+			#myImage.shrink {
+			  transform: scale(0.9);
+			}
+
+

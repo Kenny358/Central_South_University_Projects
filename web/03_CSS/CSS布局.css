@@ -1,0 +1,84 @@
+/*主体*/
+body {
+    background-color: #fff;
+    color: #333;
+    margin: 0;
+    font: 1.2em / 1.2 Arial, Helvetica, sans-serif;
+  }
+
+  /*设置float属性，文章内的图片可被文本包围*/
+  img {
+      max-width: 100%;
+      display: block;
+	  float: left;
+	  margin: 0% 20px 0px 0px;
+  }
+
+  /*标题*/
+  .logo {
+    font-size: 200%;
+    padding: 50px 20px;
+    margin: 0 auto;
+    max-width: 980px;
+  }
+
+  /*主体左侧内容设置为flex*/
+  .grid {
+    margin: 0 auto;
+    padding: 0 20px;
+    max-width: 980px;
+	display: flex;
+  }
+  
+  /*<article> 与 <aside> 元素应该为双列布局*/
+  /*它们的列尺寸是弹性的，以便在浏览器窗口收缩得更小的时候能够变窄*/
+  /*利用设置页面宽度百分比实现窗口缩小时宽度变窄*/
+  article{
+	float: left;
+	width: 74.3%;
+  }
+  aside{
+	float: left;
+	width: 25.7%;
+  }
+
+  /*在一行中显示导航选项，并且选项之间拥有相同的空间*/
+  /*导航条应随着内容一起滚动并且在触碰到视口顶部之后于顶部固定*/
+  nav {
+	position: sticky;
+    background-color: #000;
+    padding: .5em;
+    top: 0;
+  }
+  
+  nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+	display: flex;
+	justify-content: space-between;
+  }
+
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: .5em 1em;
+  }
+
+  .photos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /*照片应显示为两列网格，图像之间有 1 像素的间隙*/
+  .photos img{
+	  padding: 0%;
+	  margin: 1px;
+	  height: 120px;
+  }
+
+  /*左侧图像设置大小*/
+  .feature {
+      width: 200px;
+  }

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">		
+		<title>我的名片</title>
+		<style>
+
+			/*容器：固定宽高，背景颜色，边框，圆角*/
+			.card{
+				width: 430px;
+				height: 260px;
+				background-color: #ff0e00;
+				border: 1px solid #ccc;
+				border-radius: 10px;
+				margin: 10px;
+			}
+			
+			/*头部：渐变背景（从更暗到更亮），圆角*/
+			.card header{
+				background: linear-gradient(to bottom right, #930e00, #ff0e00);
+				border-radius: 10px 10px 0 0;
+				padding: 10px;
+			}
+			/*底部：渐变背景（从更亮到更暗），圆角*/
+			.card footer{
+				background: linear-gradient(to bottom right, #ff0e00, #930e00);
+				border-radius: 0 0 10px 10px;
+				padding: 10px;
+			}
+			/*主体*/
+			/*图片：向右浮动，黏贴在主要内容的右边，max-height=100%*/
+			.card img{
+				float: right;
+				max-height: 100%;
+			}
+			
+			/*字体设为原来的62.5%时，总高度：50px=5em*/
+			.card header,
+			.card footer {
+			  font-size: 62.5%;
+			  height: 5em;
+			}
+			
+			/*<h2> 和 <p>元素的 margin=0*/
+			.card h2,
+			.card footer p {
+			  margin: 0;
+			}
+			
+			/*在字体为原来的62.5%时，120px=12em，半透明黑色背景颜色，让红色背景稍微透过*/
+			/*设置合适padding值与其他部分左侧对齐*/
+			.card article {
+			  font-size: 62.5%;
+			  height: 12em;
+			  background-color: rgba(0, 0, 0, 0.5);
+			  padding: 0% 0% 0% 10px;
+			  color: #fff;
+			}
+			.card article p{
+				margin: 0%;
+			}
+			
+			/*<h2>在原来字体的62.5%时，有效的字体大小20px=2em*/
+			/*适当行高放置在内容框的中央*/
+			/*内容框高度为30px=行高+header的padding+h2的padding*/
+			.card h2{
+				font-size: 2em;
+				line-height: 1em;
+				padding: 0.75em 0em 0.75em 0em;
+			}
+			
+			/*改变页脚<p>有效大小为15px（字体大小已经改为原来的62.5%）*/
+			/*放置在页面内容框中央*/
+			.card footer p{
+				font-size: 1.5em;
+				line-height: 1.5em;
+				padding: 0.75em 0em 0.75em 0em;
+			}
+			
+		</style>
+	</head>
+	
+	
+	<body>
+		<div class="card">
+			<header>
+				<h2>
+					xxx
+				</h2>
+			</header>
+			<article>
+				<img src="把头发梳成大人模样.jpg" alt="个人头像"/>
+				<p>院校：中南大学</p>
+				<p>专业：计算机科学与技术</p>
+				<p>爱好：跑步</p>
+				<p>联系方式：12580</p>
+				<p>Mail：xxxxx@csu.edu.com</p>
+			</article>
+			<footer>
+				<p>欢迎关注我的b站账号：xxxxx</p>
+			</footer>
+		</div>
+	</body>
+</html>

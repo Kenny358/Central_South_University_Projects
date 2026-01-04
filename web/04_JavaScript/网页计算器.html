@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>网页计算器</title>
+	</head>
+	<body>
+		<h1>网页计算器</h1>
+		<div class="Input">
+			<p>第一个数：</p>
+			<input id="firstnum" type="text"" name="firstnum" placeholder="请输入第一个数~"/>
+			<p>第二个数：</p>
+			<input id="secondnum" type="text" name="secondnum" placeholder="请输入第二个数~"/>
+		</div><br/>
+		<div class="button">
+			<button id="add" onclick="calc()">+</button>
+			<button id="subtract" onclick="calc()">-</button>
+			<button id="multiply" onclick="calc()">×</button>
+			<button id="divide" onclick="calc()">÷</button>
+		</div>
+		<div class="Output">
+			<p>结果为：</p>
+			<input id="result" type="text" name="result" placeholder="还没有结果哦~" readonly>
+		</div>
+		
+		<script>
+			function calc() {
+				var num1 = parseFloat(document.getElementById("firstnum").value);
+				var num2 = parseFloat(document.getElementById("secondnum").value);
+				
+				var result = 0;
+
+				if (isNaN(num1) && isNaN(num2)) {
+					document.getElementById("result").value = "请输入有效的数字!";
+					return;
+				}
+				
+				//获取按钮id
+				document.body.addEventListener("click",
+				function(event){
+					if(event.target.tagName==="BUTTON"){
+						var buttonElement=event.target;
+						var id=buttonElement.id;
+						
+						switch(id){
+							case "add":
+								result = num1 + num2;
+								document.getElementById("result").value = result;
+								break;
+							case "subtract":
+								result = num1 - num2;
+								document.getElementById("result").value = result;
+								break;
+							case "multiply":
+								result = num1 * num2;
+								document.getElementById("result").value = result;
+								break;
+							case "divide":
+								if (num2 === 0) {
+									document.getElementById("result").value = "除数不能为0!";
+									return;
+								}
+								result = num1 / num2;
+								document.getElementById("result").value = result;
+								break;
+							default:
+								document.getElementById("result").value = "请选择正确的运算符";
+								return;
+						}
+	
+					}
+				});
+				
+			}
+		</script>
+	</body>
+</html>

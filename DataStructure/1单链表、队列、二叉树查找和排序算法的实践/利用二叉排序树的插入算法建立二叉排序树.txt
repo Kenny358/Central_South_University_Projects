@@ -1,0 +1,184 @@
+#include <iostream>
+#include <stack>
+#define ElemType int
+using namespace std;
+
+class BinSortTree {//创建树
+private:
+	class BinNode {
+	public:
+		ElemType date;
+		int left;
+		int right;
+	};
+	BinNode* head;
+	int length = 3;
+
+	const int null = -1;
+	const int right = 1;
+	const int left = 0;
+
+public:
+
+	BinSortTree() {
+		head = new BinNode[length];
+		head[0].left = null;
+		head[0].right = null;
+
+		for (int i = 1; i < length; i++) {
+			head[i].left = null;
+			head[i].right = null;
+			head[i].date = INT_MIN;
+		}
+	}
+
+	void ReSize() {
+
+		BinNode* tmp = new BinNode[length * 2];
+		for (int i = 0; i < length; i++) {
+			tmp[i] = head[i];
+		}
+		delete[] head;
+		head = tmp;
+
+		for (int i = length; i < length * 2; i++) {
+			head[i].left = null;
+			head[i].right = null;
+			head[i].date = INT_MIN;
+		}
+		length *= 2;
+	}
+
+	//中序遍历 输出排序好的数据
+	void PreTravel(int pos) {
+		if (null == pos)
+			return;
+		PreTravel(head[pos].left);
+		cout << head[pos].date << " ";
+		PreTravel(head[pos].right);
+	}
+	void DisPlay() {
+		PreTravel(1);
+		cout << endl;
+	}
+	bool IsEmpty() {
+		return null == head->left && null == head->right ? true : false;
+	}
+	void Creat() {//输入数据
+		int num;
+		cout << "请输入数据(输入非数字字符为结束)：";
+		while (cin >> num) {
+			int pos = 1, pre = pos;
+			//寻找这个数据应该在的结点
+			while (INT_MIN != head[pos].date || null != head[pos].left || null != head[pos].right) {
+				pre = pos;
+				pos = num > head[pos].date ? 2 * pos + 1 : 2 * pos;
+				while (pos >= length)
+					ReSize();
+			}
+			head[pos].date = num;
+			if (2 * pre == pos)
+				head[pre].left = pos;
+			else if ((2 * pre + 1 == pos))
+				head[pre].right = pos;
+		}
+	}
+
+	//判断pos位置的元素在上一个元素的左边还是右边 
+	int GetDirection(int pos) {
+		return head[pos].date > head[pos / 2].date ? right : left;
+	}
+
+	int Find(ElemType e) {
+
+		stack<int> s;
+		s.push(1);
+
+		while (!s.empty()) {
+
+			int pos = s.top();
+			s.pop();
+
+			if (e == head[pos].date)
+				return pos;
+
+			if (null != head[pos].left)
+				s.push(head[pos].left);
+			if (null != head[pos].right)
+				s.push(head[pos].right);
+		}
+		return false;
+	}
+
+	void Delete(ElemType e) {//删除元素
+		int pos = Find(e);
+		if (false == pos) {
+			cout << e << "不存在" << endl;
+			return;
+		}
+
+		cout << e << "删除成功" << endl;
+
+		while (false != pos) {
+
+			if (null == head[pos].left && null == head[pos].right) {
+				if (GetDirection(pos) == right)
+					head[pos / 2].right = null;
+				else
+					head[pos / 2].left = null;
+				pos = Find(e);
+				continue;
+			}
+
+			if (null == head[pos].left) {
+				if (GetDirection(pos) == right)
+					head[pos / 2].right = head[pos].right;
+				else
+					head[pos / 2].left = head[pos].right;
+				head[pos].right = null;
+				pos = Find(e);
+				continue;
+			}
+
+			if (null == head[pos].right) {
+				if (GetDirection(pos) == right)
+					head[pos / 2].right = head[pos].left;
+				else
+					head[pos / 2].left = head[pos].left;
+				head[pos].left = null;
+				pos = Find(e);
+				continue;
+			}
+
+			int min = head[pos].right, pre = pos;
+			while (null != head[min].left) {
+				pre = min;
+				min = head[min].left;
+			}
+
+			if (pos != pre)
+				head[pre].left = head[min].right;
+			head[min].right = null;
+			if (left == GetDirection(min))
+				head[pre].left = null;
+			else
+				head[pre].right = null;
+			head[pos].date = head[min].date;
+
+			pos = Find(e);
+		}
+	}
+};
+
+
+int main() {
+	int x;
+	cout << "请输入要删除的元素：";
+	cin >> x;
+	BinSortTree* t = new BinSortTree;
+	t->Creat();
+	t->DisPlay();
+	t->Delete(x);
+	t->DisPlay();
+}
+

@@ -1,0 +1,199 @@
+#include<iostream>
+using namespace std;
+
+//1.栈的顺序结构
+#define Stack_Size 50
+typedef struct {
+	int elem[Stack_Size];
+	int top;
+}SeqStack;
+//1.初始化
+void InitStack1(SeqStack* S) {
+	S->top = -1;
+	memset(S->elem, 0, sizeof(S->elem));
+}
+//2.进栈
+int Push1(SeqStack* S, int x)
+{
+	if (S->top == Stack_Size - 1) {//栈满
+		return -1;
+	}
+	else {
+		S->top++;
+		S->elem[S->top] = x;
+		return 1;
+	}
+	return 0;
+}
+//3.出栈
+int Pop1(SeqStack* S, int* x) {
+	/*将栈S的栈顶元素弹出，放到x所指向的存储空间中*/
+	if (S->top == -1) {
+		return -1;
+	}
+	else {
+		*x = S->elem[S->top];
+		S->top--;//修改栈顶指针
+		return *x;
+	}
+	return 0;
+}
+//4.取栈顶元素
+int GetTop1(SeqStack* S, int* x) {
+	/*将栈S的栈顶元素弹出，放到x所指向的存储空间中，但是栈顶指针保持不变*/
+	if (S->top == -1) {
+		return -1;
+	}
+	else {
+		*x = S->elem[S->top];
+		return 1;
+	}
+	return 0;
+}
+
+//2.栈的链式结构
+typedef struct node {
+	int data;
+	struct node* next;
+}LinkStackNode, * LinkStack;
+//1.初始化
+void InitStack2(LinkStack top) {
+	top->next = NULL;
+	top->data = 0;
+}
+//2.进栈
+int Push2(LinkStackNode* top, int x)
+/* 将数据元素 x 压入栈 top 中 */
+{
+	LinkStackNode* temp;
+	temp = (LinkStackNode*)malloc(sizeof(LinkStackNode));
+	if (temp == NULL) {
+		return -1;/* 申请空间失败 */
+	}
+	else {
+		temp->data = x;
+		temp->next = top->next;
+		top->next = temp;/* 修改当前栈顶指针 */
+		return 1;
+	}
+	return 0;
+}
+//3.出栈
+int Pop2(LinkStack top, int* x) {
+	/* 将栈 top 的栈顶元素弹出，放到 x 所指的存储空间中 */
+	LinkStackNode* temp;
+	temp = top->next;
+	if (temp == NULL) {/*栈为空*/
+		return -1;
+	}
+	else {
+		top->next = temp->next;
+		*x = temp->data; free(temp);/* 释放存储空间 */
+		return *x;
+	}
+	return 0;
+}
+void menu1() {
+	cout << "栈与队列:\n";
+	cout << "1.栈的顺序存储\n";
+	cout << "2.栈的链式存储\n";
+
+	cout << "3.退出\n";
+	cout << "请选择栈的初始化、入栈、出栈操作实现方式:";
+}
+void menu2() {
+	cout << "相关操作\n";
+	cout << "1.入栈\n";
+	cout << "2.出栈\n";
+	cout << "3.退出\n";
+	cout << "请继续输入您的操作选项：";
+}
+
+
+int main() {
+	int data;//输入数据
+	int data1;//输出数据
+	LinkStackNode st3;//栈的链式存储的结构体变量
+	SeqStack st4;//栈的顺序存储的结构体变量
+	int i = 1;
+	int j = 1;
+	while (i) {
+		menu1();
+		int choice1 = 0;
+		int choice2 = 0;
+		cin >> choice1;
+		switch (choice1) {
+		case 1:
+			j = 1;
+			InitStack1(&st4);
+			while (j) {
+				menu2();
+				cin >> choice2;
+				switch (choice2) {
+				case 1:
+					cout<<"请输入整型，0表示输入结束"<<endl;
+					cout<<"请输入您要存放的数据: ";
+					cin>>data;
+					while (data != 0) {
+						Push1(&st4, data);
+						cin>>data;
+					}
+					break;
+				case 2:
+					cout<<"出栈结果: ";
+					while (st4.top != -1) {
+						cout << Pop1(&st4, &data1);
+					}
+					cout << endl;
+					break;
+				case 3:
+					j = 0;
+					break;
+				default:
+					cout << "输入错误，请重新输入!" << endl;
+					break;
+				}
+			}
+			break;
+		case 2:
+			j = 1;
+			InitStack2(&st3);
+			while (j) {
+				menu2();
+				cin>>choice2;
+				switch (choice2) {
+				case 1:
+					cout<<"请输入整型，0表示输入结束"<<endl;
+					cout<<"请输入您要存放的数据: ";
+					cin>>data;
+					while (data != 0) {
+						Push2(&st3, data);
+						cin>>data;
+					}
+					break;
+				case 2:
+					cout<<"出栈结果: ";
+					while (st3.next != NULL) {
+						cout << Pop2(&st3, &data1);
+					}
+					cout<<endl;
+					break;
+				case 3:
+					j = 0;
+					break;
+				default:
+					cout<<"输入错误，请重新输入!"<<endl;
+					break;
+				}
+			}
+			break;
+		case 3:
+			i = 0;
+			break;
+		default:
+			cout<<"输入错误，请重新输入!"<<endl;
+			break;
+		}
+	}
+	return 0;
+}

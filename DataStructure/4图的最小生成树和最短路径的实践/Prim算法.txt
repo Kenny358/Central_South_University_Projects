@@ -1,0 +1,51 @@
+#include<iostream>
+using namespace std;
+int main() {
+	int a[99][99] = { 0 }, b[99] = {0};//定义邻接矩阵，b[i]代表判断是否为简单图的标记
+	int c[99] = { 0 }, dis[99] = { 0 };//c[i]代表起点值,dis[i]记录最小权重
+	int n, m, f, q, t1, t2, t3;//顶点数，边数，当前起点的最小权重，终点，顶点1，顶点2，12之间边的权重
+	int inf = 999, sum = 0, count = 1;//inf代表没有直接相连的点权重赋为无穷
+	cout << "请分别输入顶点数和边数：" << endl;
+	cin >> n >> m;//输入顶点数和边数
+	for (int i = 1;i <= n;i++) {//构建邻接矩阵,从1开始
+		for (int j = 1;j <= n;j++) {
+			if (i == j) a[i][j] = 0;
+			else a[i][j] = inf;
+		}
+	}
+	cout << "请输入两顶点的编号与该两顶点边的权重：" << endl;
+	for (int i = 1;i <= m;i++) {
+		cin >> t1 >> t2 >> t3;
+		a[t1][t2] = t3;
+		a[t2][t1] = t3;//无向图
+	}
+
+	for (int i = 1;i <= n;i++) {
+		c[i] = 1;
+		dis[i] = a[1][i];
+	}
+	b[1] = 1;
+	while (count < n) {
+		f = inf;
+		for (int i = 1;i <= n;i++) {
+			if (b[i] == 0 && dis[i] < f) {//若i到j结点没有连接，dis[i]=f,就跳
+				f = dis[i];//判断出该点当前引伸出的最小权值
+				q = i;//记录第几个结点
+			}
+		}
+		cout << "第" << count << "条路是：";
+		cout << c[q] << "到" << q;
+		cout << ",长度为：" << dis[q] << endl;
+		b[q] = 1;//作用相当于删去该结点，去找其他出路
+		count++;
+		sum = sum + dis[q];
+		for (int j = 1;j <= n;j++) {
+			if (b[j] == 0 && dis[j] > a[q][j]) {
+				dis[j] = a[q][j];//回头看比起点有没有延伸的边权重比终点的小，有就回到起点延伸
+				c[j] = q;
+			}
+		}
+	}
+	cout << "最短路径为：" << sum << endl;
+	return 0;
+}

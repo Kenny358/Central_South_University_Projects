@@ -1,0 +1,100 @@
+#include<iostream>
+using namespace std;
+
+const int MaxW = 30000;
+const int MaxVerNum = 30;
+typedef int VertexType;
+class MGraph {
+public:
+	void CreateGraph();
+	void ShortestPath_Dij(int v0);
+	void Print_Path_Dij(int v0);
+
+private:
+	int vertexnum;//顶点数
+	VertexType vertex[MaxVerNum];//顶点的序号
+	int edgenum;//边数
+	int P[MaxVerNum];
+	int D[MaxVerNum];
+	int arcs[MaxVerNum][MaxVerNum];
+};
+
+void MGraph::CreateGraph() {
+	cout << "请输入节点数和边条数：" << endl;
+	cin >> vertexnum >> edgenum;
+	for (int i = 0;i < vertexnum;i++) {
+		for (int j = 0;j < vertexnum;j++)
+			arcs[i][j] = MaxW;
+	}
+
+	for (int i = 0;i < vertexnum;i++) {
+		vertex[i] = i;
+	}
+	cout << "请输入" << vertexnum << "个起点，终点和边的权值的信息(起点定位0)：" << endl;
+	for (int i = 0;i < edgenum;i++) {
+		int v1, v2, w;
+		cin >> v1 >> v2 >> w;
+		arcs[v1][v2] = w;
+	}
+}
+//判断最短路径
+void MGraph::ShortestPath_Dij(int v0) {
+	bool f[MaxVerNum];
+	for (int v = 0;v < vertexnum;v++) {
+		f[v] = false;
+		D[v] = arcs[v0][v];
+		P[v] = -1;
+		if (D[v] < MaxW) P[v] = v0;
+	}
+	D[v0] = 0;
+	f[v0] = true;
+	for (int i = 0;i < vertexnum;i++) {
+		int v = -1;
+		int min = MaxW;
+		for(int w=0;w<vertexnum;w++)
+			if (!f[w] && D[w] < min) {
+				v = w;
+				min = D[w];
+			}
+		if (v == -1) break;
+		f[v] = true;
+		for (int w = 0;w < vertexnum;w++) {
+			if (!f[w] && (min + arcs[v][w] < D[w])) {
+				D[w] = min + arcs[v][w];
+				P[w] = v;
+			}
+		}
+	}
+}
+//打印输出最短路径
+void MGraph::Print_Path_Dij(int v0) {
+	cout << "最短路径从v0点延伸到其他点：" << endl;
+	for (int v = 0;v < vertexnum;v++) {
+		if (P[v] == -1)continue;
+		cout << "该从v0延伸的最短路径总权值为：" << D[v] << " ";
+		cout << v <<"<-";
+		int i = v;
+		while (P[i] != -1) {
+			if (P[i] == 0) {
+				cout << P[i];
+				i = P[i];
+				continue;
+			}
+				cout << P[i] << "<-";
+				i = P[i];
+			
+			
+		}
+		cout << endl;
+	}
+}
+
+int main() {
+	MGraph g;
+	g.CreateGraph();
+	int v0=0;
+	g.ShortestPath_Dij(v0);
+	g.Print_Path_Dij(v0);
+	return 0;
+
+}

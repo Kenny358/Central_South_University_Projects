@@ -1,0 +1,111 @@
+#include<iostream>
+using namespace std;
+typedef char DataType;
+struct BiNode
+{
+	DataType data;
+	BiNode* lchild, * rchild;
+};
+class BiTree
+{
+public:
+	BiTree() { root = Create(root); }//构造函数，建立一颗二叉树
+	~BiTree() { Release(root); }//析构函数，释放各个节点的存储空间
+	void Preorder() { Preorder(root); }//前序遍历二叉树
+	void Inorder() { Inorder(root); }//中序遍历二叉树
+	void Postorder() { Postorder(root); }//后序遍历二叉树
+	void Levelorder() { Levelorder(root); };//层序遍历二叉树
+private:
+	BiNode* root;//指向根节点的头指针
+	BiNode* Create(BiNode* bt);//构造函数调用
+	void Release(BiNode* bt);//析构函数调用
+	void Preorder(BiNode* bt);//前序遍历函数调用
+	void Inorder(BiNode* bt);//中序遍历函数调用
+	void Postorder(BiNode* bt);//后序遍历函数调用
+	void Levelorder(BiNode* bt);//层序遍历函数调用
+};
+//前序遍历
+void BiTree::Preorder(BiNode* bt)
+{
+	if (bt == nullptr)return;//递归调用的结束条件
+	else {
+		cout << bt->data << " ";//访问根节点bt的数据域
+		Preorder(bt->lchild);//前序递归遍历bt的左子树
+		Preorder(bt->rchild);//前序递归遍历bt的右子树
+	}
+}
+//中序遍历
+void BiTree::Inorder(BiNode* bt)
+{
+	if (bt == nullptr)return;//递归调用的结束条件
+	else {
+		Inorder(bt->lchild);//中序递归遍历bt的左子树
+		cout << bt->data << " ";//访问根节点的数据域
+		Inorder(bt->rchild);//中序递归遍历bt的右子树
+	}
+}
+//后序遍历
+void BiTree::Postorder(BiNode* bt)
+{
+	if (bt == nullptr)return;//递归调用的结束条件
+	else {
+		Postorder(bt->lchild);//后序递归遍历bt的左子树
+		Postorder(bt->rchild);//后序递归遍历bt的右子树
+		cout << bt->data << " ";//访问根节点bt的数据域
+	}
+}
+//层序遍历
+void BiTree::Levelorder(BiNode* bt) {
+	BiNode* Q[100], * q = nullptr;
+	int front = -1, rear = -1;//队列初始化 
+	if (root == nullptr) return;//二叉树为空，算法结束
+	Q[++rear] = root;//根指针入队
+	while (front != rear) {//当队列非空时 
+		q = Q[++front];//出队
+		cout << q->data << " ";
+		if (q->lchild != nullptr) Q[++rear] = q->lchild;
+		if (q->rchild != nullptr) Q[++rear] = q->rchild;
+	}
+}
+//创建二叉树 
+BiNode* BiTree::Create(BiNode* bt)
+{
+	static int i = 0;
+	char ch;
+	string str = "AB#D##C##";
+	ch = str[i++];
+	if (ch == '#')bt = nullptr;//建立一棵空树 
+	else {
+		bt = new BiNode;bt->data = ch;//生成一个结点，数据域为ch
+		bt->lchild = Create(bt->lchild);//递归建立左子树
+		bt->rchild = Create(bt->rchild);//递归建立右子树
+	}
+	return bt;
+}
+//销毁二叉树 
+void BiTree::Release(BiNode* bt)
+{
+	if (bt != nullptr) {
+		Release(bt->lchild);
+		Release(bt->rchild);
+		delete bt;
+	}
+}
+int main()
+{
+	cout << "创建一棵二叉树" << endl;
+	BiTree T{};//创建一颗二叉树
+	cout << "---层序遍历---" << endl;//A B C D 
+	T.Levelorder();
+	cout << endl;
+	cout << "---前序遍历---" << endl;//A B D C
+	T.Preorder();
+	cout << endl;
+	cout << "---中序遍历---" << endl;//B D A C
+	T.Inorder();
+	cout << endl;
+	cout << "---后序遍历---" << endl;//D B C A
+	T.Postorder();
+	cout << endl;
+	return 0;
+}

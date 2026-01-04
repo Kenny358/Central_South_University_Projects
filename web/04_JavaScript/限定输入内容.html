@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>限定输入内容</title>
+		<style>
+			 button
+			 {
+				 background-color: dodgerblue;
+				 color: white;
+				 width: 70px;
+				 height: 30px;
+			 }
+			 input
+			 {
+				 width: 70px;
+				 height: 20px;
+				 margin: 10px;
+			 }
+			input:focus 
+			{
+			    outline: none; /* 去除文本框获取焦点时的默认边框 */
+			    box-shadow: none; /* 去除文本框获取焦点时的默认阴影效果 */
+			}
+		</style>
+	</head>
+	<body>
+		<form id="date-form">
+			年份
+			<input type="text" id="year-input" placeholder="请输入年份" autofocus>
+			月份
+			<input type="text" id="month-input" placeholder="请输入月份" autofocus>
+			<button type="submit">查询</button>
+		</form>
+		<p id="errorinfo"></p>
+		<div id="calendar"></div>
+		
+		<script>
+			document.getElementById("date-form").addEventListener("submit", function(event) 
+				{
+					event.preventDefault(); // 阻止表单默认提交行为
+			
+					// 获取年份和月份输入框的值
+					var yearInput = document.getElementById("year-input");
+					var monthInput = document.getElementById("month-input");
+					var year = yearInput.value.trim();//去除输入内容两端的空白
+					var month = monthInput.value.trim();//去除输入内容两端的空白
+			
+					// 验证年份和月份的输入内容
+					var yearPattern = /^\d{4}$/;
+					var monthPattern = /^((0?[1-9])|(1[012]))$/;
+			  
+					//判断年份
+					if (!yearPattern.test(year)) 
+					{
+						document.getElementById("errorinfo").innerHTML="输入错误，年份为4位数字表示";
+						document.getElementById("calendar").innerHTML=null;
+						return;
+					}
+					else
+					{
+						document.getElementById("errorinfo").innerHTML=null;
+					}
+					//判断月份
+					if (!monthPattern.test(month))
+					{
+						document.getElementById("errorinfo").innerHTML="输入错误，月份为1到12的数字表示";
+						document.getElementById("calendar").innerHTML=null;
+						return;
+					}
+					else
+					{
+						document.getElementById("errorinfo").innerHTML=null;
+					}
+			
+					// 生成年历
+					document.getElementById("calendar").innerHTML=calendar(parseInt(year), parseInt(month));  
+				}
+			);
+			
+			//生成年历
+			function calendar(year,month)
+			{
+				//获取指定年份1月1日的星期数值
+				var w=new Date(year,0).getDay();
+				
+				var cal='<div class="box">';//用于输出年历
+				
+				
+				cal += '<table>';
+				cal += '<tr class="title"><th colspan="7">' + year + ' 年 ' + month + ' 月</th></tr>';
+				cal += '<tr><td>日</td><td>一</td><td>二</td><td>三</td><td>四</td><td>五</td><td>六</td></tr>';
+				
+				//获取每个月共有多少天
+				var days=new Date(year,month,0).getDate();
+				
+				cal += '<tr>';
+				for(var d=1;d<=days;d++)
+				{
+					if(w && d ==1) //若该月的第一天不是星期日则要填补日历空白
+					{
+						cal +='<td colspan="' + w + '"></td>';
+					}
+					cal += '<td>' + d + '</td>';
+					if(w==6 && d!=days)//若周六不是该月最后一天，则换行
+					{
+						cal += '</tr><tr>';
+					}
+					else if(d==days)//该月的最后一天则闭合标签
+					{
+						cal += '</tr>'
+					}
+					
+					w = (w+1 >6) ?0 : w + 1;
+				}
+				
+				cal += '</table>'
+				
+				cal +='</div>'
+				return cal;
+			}
+			
+		</script>
+	</body>
+</html>

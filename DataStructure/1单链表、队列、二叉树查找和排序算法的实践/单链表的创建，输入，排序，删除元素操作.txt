@@ -1,0 +1,132 @@
+#include<iostream>
+#define LinkedListType int
+using namespace std;
+class LinkedList {//创建链表类
+	class LinkNode {//创建节点类
+	public:
+		LinkedListType data;
+		LinkNode* next;//指下一个节点，用来排序
+	};
+public:
+	LinkNode* head = NULL;//创建第一个节点
+
+	bool IsEmpty() {//先判断数组里面有没有数据
+		if (NULL == head) return true;
+		return false;
+	}
+
+	void CreatList() {
+		head = new LinkNode;
+		head->data = INT_MAX;//排序先让第一个赋为最大和后面的数据进行比较
+		head->next = NULL;
+
+		int num;
+		cout << "请输入数组数据(输入非数字字符结束)：";
+		while (cin >> num) {
+			LinkNode* tmp = head->next;
+			head->next = new LinkNode;
+			head->next->next = tmp;
+			head->next->data= num;
+			cout << "请继续输入数组数据(输入非数字字符结束)：";
+		}
+		cout << "创建后的数组数据为：";
+		Display();
+	}
+
+	void Display() {//打印
+		if (IsEmpty()) return;
+
+		LinkNode* p = head->next;
+		while (p != NULL) {
+			cout << p->data << " ";
+			p = p->next;//指针指向下一个数据
+		}
+		cout << endl;
+	}
+	void InsertSort() {//排序
+		if (IsEmpty()) return;
+		LinkNode* start = head;
+
+		while (start->next!=NULL)
+		{
+			LinkNode* minNode = head, * pre = start;//两个指针用于交换数据
+
+			for (LinkNode* p=start->next,*q=start;p!=NULL;q=p,p=p->next)
+			{
+				if (p->data < minNode->data) {
+					pre = q;
+					minNode = p;
+				}
+			}
+			//
+			pre->next = minNode->next;
+			LinkNode* tmp = start->next;
+			start->next = minNode;
+			minNode->next = tmp;
+			start = minNode;
+			//
+		}
+		cout << "排序递增后的数组数据为：";
+		Display();
+	}
+
+	void DeleteNode(LinkedListType e) {//删除节点
+		if (IsEmpty()) {
+			cout << "链表中无数据！无法删除！" << endl;
+			return;
+		}
+		LinkNode* p = head->next, * pre = head;
+		bool flag = true, isDelete = false;
+		//一个个数据扫描过去，有指定删除数据则删除，若下一个数据扫描到null，则退出扫描
+		while (p!=NULL)
+		{
+			if (p->data == e) {
+				LinkNode* q = p->next;
+				pre->next = q;
+				delete p;
+				p = q;
+				isDelete = true;//删除成功
+				//
+				if (flag) {
+					cout << "数据" << e << "删除成功！" << endl;
+					flag = false;
+				}
+				//
+			}
+			else
+			{
+				pre = p;
+				p = p->next;
+			}
+		}
+		if (!isDelete) cout << "数据" << e <<"不存在"<< endl;
+	}
+
+	~LinkedList()
+	{
+		
+			LinkNode* p = head;
+			if (p == NULL) return;
+
+			LinkNode* q = p->next;
+			while (q!=NULL)
+			{
+				delete p;
+				p = q;
+				q = q->next;
+			}
+			delete p;
+	}
+};
+
+int main() {
+	LinkedList* l = new LinkedList;
+	cout << "请输入要删除的元素：" << endl;
+	int b;
+	cin >> b;
+	l->CreatList();
+	l->InsertSort();
+	l->DeleteNode(b);
+	cout << "删除后的数组结果为：";
+	l->Display();
+}
